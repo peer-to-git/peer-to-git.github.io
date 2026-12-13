@@ -3,25 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>peer-to-git</title>
-<meta name="description" content="Find your 42 peers on GitHub. Coming soon.">
+<title>peer-to-git — find your 42 peers on GitHub (in development)</title>
+<meta name="description" content="peer-to-git: find your 42 school peers on GitHub. Search by campus, country, project (libft, minishell, a_maze_ing, call_me_maybe…) and language (C, C++, Python). In development — coming soon.">
+<meta name="keywords" content="42, 42 school, 42 network, 42 Roma, 42 Rome, 42 Paris, 42 Firenze, ecole 42, born2code, peers, peer finder, github, students, coding school, python, c, c++, libft, minishell, push_swap, a_maze_ing, call_me_maybe, common core">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://peer-to-git.github.io/">
+<meta name="theme-color" content="#0b0d10">
+
+<!-- link previews (WhatsApp, Discord, Slack, LinkedIn, Telegram) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="peer-to-git">
+<meta property="og:title" content="peer-to-git — find your 42 peers on GitHub">
+<meta property="og:description" content="Search 42 students on GitHub by campus, country, project and language. In development — coming soon.">
+<meta property="og:url" content="https://peer-to-git.github.io/">
+<meta property="og:image" content="https://peer-to-git.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="peer-to-git — find your 42 peers on GitHub. In development, coming soon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="peer-to-git — find your 42 peers on GitHub">
+<meta name="twitter:description" content="Search 42 students on GitHub by campus, country, project and language. Coming soon.">
+<meta name="twitter:image" content="https://peer-to-git.github.io/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "peer-to-git",
+  "alternateName": ["peertogit", "peer2git"],
+  "url": "https://peer-to-git.github.io/",
+  "description": "Find your 42 school peers on GitHub, by campus, country, project and language.",
+  "keywords": "42 school, 42 network, peers, github, python, c, c++"
+}
+</script>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0d10; color: #e6e8eb;
+  :root { color-scheme: dark; --bg: #0b0d10; --ink: #e6e8eb; --soft: #9aa4ae; --green: #7ee787; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink);
          font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-  main { padding: 24px; max-width: 34rem; }
-  h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: 0 0 .4em; letter-spacing: -.02em; }
-  h1 span { color: #7ee787; }
-  p { color: #9aa4ae; line-height: 1.6; margin: 0 0 1em; }
-  code { color: #e6e8eb; }
+  main { padding: 24px; max-width: 38rem; }
+  .badge { display: inline-flex; align-items: center; gap: .55em; border: 1.5px solid var(--green); color: var(--green);
+           border-radius: 999px; padding: .35em .9em; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--green); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); margin: .5em 0 .3em; letter-spacing: -.02em; }
+  h1 span { color: var(--green); }
+  p { color: var(--soft); line-height: 1.6; margin: 0 0 1em; }
+  code { color: var(--ink); }
+  ul.tags { list-style: none; padding: 0; margin: 1.6em 0; display: flex; flex-wrap: wrap; gap: .5em .9em; }
+  ul.tags li { color: var(--green); font-size: .9rem; }
+  footer { margin-top: 2em; font-size: .75rem; color: #6b7580; line-height: 1.5; }
 </style>
 </head>
 <body>
 <main>
+  <span class="badge"><span class="dot" aria-hidden="true"></span>In development · coming soon</span>
   <h1>peer<span>-to-</span>git</h1>
-  <p>Find your peers on GitHub, by campus, country, project and language.</p>
+  <p>Find your 42 peers on GitHub: search by campus, country, project and language.</p>
+  <p>Who else is on <code>a_maze_ing</code>? Who's doing <code>minishell</code> right now? Which campus codes the most Python?</p>
   <p><code>$ git clone your-next-teammate</code></p>
-  <p>Coming soon.</p>
+
+  <ul class="tags" aria-label="Topics">
+    <li>#42school</li><li>#42network</li><li>#42roma</li><li>#ecole42</li><li>#born2code</li>
+    <li>#peers</li><li>#github</li><li>#python</li><li>#c</li><li>#cpp</li>
+    <li>#libft</li><li>#minishell</li><li>#a_maze_ing</li><li>#call_me_maybe</li><li>#opensource</li>
+  </ul>
+
+  <footer>A student project, not affiliated with or endorsed by 42 or the 42 Network.<br>
+  Only public GitHub information will be shown, and you'll be able to remove yourself at any time.</footer>
 </main>
 </body>
 </html>
