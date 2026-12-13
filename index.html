@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>peer-to-git — find your 42 peers on GitHub (in development)</title>
-<meta name="description" content="peer-to-git: find your 42 school peers on GitHub. Search by campus, country, project (libft, minishell, a_maze_ing, call_me_maybe…) and language (C, C++, Python). In development — coming soon.">
+<title>peer-to-git: find your 42 peers on GitHub (in development)</title>
+<meta name="description" content="peer-to-git: find your 42 school peers on GitHub. Search by campus, country, project (libft, minishell, a_maze_ing, call_me_maybe…) and language (C, C++, Python). In development, coming soon.">
 <meta name="keywords" content="42, 42 school, 42 network, 42 Roma, 42 Rome, 42 Paris, 42 Firenze, ecole 42, born2code, peers, peer finder, github, students, coding school, python, c, c++, libft, minishell, push_swap, a_maze_ing, call_me_maybe, common core">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://peer-to-git.github.io/">
-<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#290219">
 
-<!-- link previews (WhatsApp, Discord, Slack, LinkedIn, Telegram) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="peer-to-git">
-<meta property="og:title" content="peer-to-git — find your 42 peers on GitHub">
-<meta property="og:description" content="Search 42 students on GitHub by campus, country, project and language. In development — coming soon.">
+<meta property="og:title" content="peer-to-git: find your 42 peers on GitHub">
+<meta property="og:description" content="Search 42 students on GitHub by campus, country, project and language. In development, coming soon.">
 <meta property="og:url" content="https://peer-to-git.github.io/">
 <meta property="og:image" content="https://peer-to-git.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="peer-to-git — find your 42 peers on GitHub. In development, coming soon.">
+<meta property="og:image:alt" content="peer-to-git: a neon git graph where your branch merges into a peer's branch.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="peer-to-git — find your 42 peers on GitHub">
+<meta name="twitter:title" content="peer-to-git: find your 42 peers on GitHub">
 <meta name="twitter:description" content="Search 42 students on GitHub by campus, country, project and language. Coming soon.">
 <meta name="twitter:image" content="https://peer-to-git.github.io/og.png">
 
@@ -37,40 +37,140 @@
 }
 </script>
 <style>
-  :root { color-scheme: dark; --bg: #0b0d10; --ink: #e6e8eb; --soft: #9aa4ae; --green: #7ee787; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink);
-         font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-  main { padding: 24px; max-width: 38rem; }
-  .badge { display: inline-flex; align-items: center; gap: .55em; border: 1.5px solid var(--green); color: var(--green);
-           border-radius: 999px; padding: .35em .9em; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
-  .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--green); animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .25; } }
-  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
-  h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); margin: .5em 0 .3em; letter-spacing: -.02em; }
-  h1 span { color: var(--green); }
-  p { color: var(--soft); line-height: 1.6; margin: 0 0 1em; }
-  code { color: var(--ink); }
-  ul.tags { list-style: none; padding: 0; margin: 1.6em 0; display: flex; flex-wrap: wrap; gap: .5em .9em; }
-  ul.tags li { color: var(--green); font-size: .9rem; }
-  footer { margin-top: 2em; font-size: .75rem; color: #6b7580; line-height: 1.5; }
+  @font-face { font-family: "Michroma"; src: url("fonts/Michroma-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Chakra Petch"; src: url("fonts/ChakraPetch-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Chakra Petch"; src: url("fonts/ChakraPetch-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Chakra Petch"; src: url("fonts/ChakraPetch-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+  :root {
+    --night: #290219;     /* background, warm almost-black */
+    --you: #2DE2E6;       /* cyan branch */
+    --peer: #41E58C;      /* green branch */
+    --bridge: #FFB627;    /* amber branch */
+    --ghost: #E4EEF7;     /* text: icy white, cold against the warm background */
+    --dusk: #8EA1B5;      /* secondary text: steel */
+    --speed: 2.2ms;       /* graph draws at 2.2ms per unit: 1000 units = 2.2s */
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(28px, 6vw, 88px) 0;
+    color: var(--ghost); font-family: "Chakra Petch", system-ui, sans-serif; font-size: 1.1rem; line-height: 1.55;
+  }
+  .wrap { width: min(100% - 2 * clamp(20px, 6vw, 88px), 64rem); margin-inline: auto; }
+
+  h1 {
+    margin: 0; font-family: "Michroma", sans-serif; font-weight: 400;
+    font-size: clamp(1.6rem, 7.4vw, 5.2rem); line-height: 1.1; letter-spacing: .02em; white-space: nowrap;
+  }
+
+  /* the graph takes exactly the title's width */
+  .mark { width: fit-content; max-width: 100%; margin-bottom: clamp(28px, 5vw, 52px); }
+  .graph { display: block; width: 100%; height: auto; margin-top: clamp(14px, 2.4vw, 28px); overflow: visible; }
+  .graph { shape-rendering: geometricPrecision; }
+  .graph text { font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: 12px; fill: var(--night); text-anchor: middle; }
+  .graph-compact { display: none; --speed: 4.8ms; }   /* 440 wide: same ~2.1s draw */
+  .graph-compact text { font-size: 14px; }
+  @media (max-width: 640px) {
+    .graph:not(.graph-compact) { display: none; }
+    .graph-compact { display: block; }
+  }
+
+  /* one orchestrated moment: the graph draws left to right, then the peer node pulses once */
+  .lane { stroke-dasharray: 1; stroke-dashoffset: 0;
+          animation: draw calc((var(--x1) - var(--x0)) * var(--speed)) linear calc(var(--x0) * var(--speed)) both; }
+  .node { animation: appear .25s ease-out calc(var(--x0) * var(--speed)) both; transform-box: fill-box; transform-origin: center; }
+  .pulse { opacity: 0; transform-box: fill-box; transform-origin: center;
+           animation: pulse 1.2s ease-out calc(var(--x0) * var(--speed) + .2s) 1 both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes appear { from { opacity: 0; transform: scale(.4); } }
+  @keyframes pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+  @media (prefers-reduced-motion: reduce) {
+    .lane, .node { animation: none; }
+    .pulse { display: none; }
+  }
+
+  .lede { font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 500; line-height: 1.35; margin: 0 0 .5em; max-width: 30ch; }
+  .status { color: var(--dusk); margin: 0 0 1.6em; }
+  .tags { margin: 0; color: var(--dusk); font-size: .95rem; word-spacing: .35em; max-width: 44rem; }
+  footer { margin-top: 3em; font-size: .82rem; color: var(--dusk); max-width: 36rem; }
+  footer p { margin: 0 0 .5em; }
+  footer .credit { color: var(--ghost); font-size: .9rem; }
+  footer a { color: var(--ghost); text-decoration: underline; text-decoration-color: var(--dusk); text-underline-offset: 3px; }
+  footer a:hover { text-decoration-color: var(--ghost); }
+  footer a:focus-visible { outline: 2px solid var(--you); outline-offset: 3px; border-radius: 2px; }
 </style>
 </head>
 <body>
-<main>
-  <span class="badge"><span class="dot" aria-hidden="true"></span>In development · coming soon</span>
-  <h1>peer<span>-to-</span>git</h1>
-  <p>Find your 42 peers on GitHub: search by campus, country, project and language.</p>
-  <p>Who else is on <code>a_maze_ing</code>? Who's doing <code>minishell</code> right now? Which campus codes the most Python?</p>
-  <p><code>$ git clone your-next-teammate</code></p>
+<main class="wrap">
+  <div class="mark">
+  <h1>peer-to-git</h1>
+<svg class="graph" viewBox="0 18 970 84" role="img" aria-label="A git graph: your branch starts on the left, crosses another branch, and merges into a peer's branch, where the graph ends.">
+  <!-- grid: one commit per 40-unit column; lanes at y=30 (you), 60 (peer), 90 (side branches);
+       every lane change spans exactly one column with the same curve -->
+  <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="lane" style="--x0:0;--x1:960"   stroke="#41E58C" pathLength="1" d="M0 60 H960"/>
+    <path class="lane" style="--x0:40;--x1:560"  stroke="#2DE2E6" pathLength="1" d="M40 30 H520 C540 30 540 60 560 60"/>
+    <path class="lane" style="--x0:160;--x1:400" stroke="#FFB627" pathLength="1" d="M160 30 C180 30 180 90 200 90 H360 C380 90 380 30 400 30"/>
+    <path class="lane" style="--x0:640;--x1:840" stroke="#FFB627" pathLength="1" d="M640 60 C660 60 660 90 680 90 H800 C820 90 820 60 840 60"/>
+  </g>
 
-  <ul class="tags" aria-label="Topics">
-    <li>#42school</li><li>#42network</li><li>#42roma</li><li>#ecole42</li><li>#born2code</li>
-    <li>#peers</li><li>#github</li><li>#python</li><li>#c</li><li>#cpp</li>
-    <li>#libft</li><li>#minishell</li><li>#a_maze_ing</li><li>#call_me_maybe</li><li>#opensource</li>
-  </ul>
+  <g stroke="#290219" stroke-width="3.5">
+    <circle class="node" style="--x0:80"  cx="80"  cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:120" cx="120" cy="30" r="7" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:160" cx="160" cy="30" r="7" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:240" cx="240" cy="90" r="7" fill="#FFB627"/>
+    <circle class="node" style="--x0:280" cx="280" cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:320" cx="320" cy="30" r="7" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:360" cx="360" cy="90" r="7" fill="#FFB627"/>
+    <circle class="node" style="--x0:400" cx="400" cy="30" r="7" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:440" cx="440" cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:520" cx="520" cy="30" r="7" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:560" cx="560" cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:640" cx="640" cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:720" cx="720" cy="90" r="7" fill="#FFB627"/>
+    <circle class="node" style="--x0:760" cx="760" cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:800" cx="800" cy="90" r="7" fill="#FFB627"/>
+    <circle class="node" style="--x0:840" cx="840" cy="60" r="7" fill="#41E58C"/>
+    <circle class="node" style="--x0:880" cx="880" cy="60" r="7" fill="#41E58C"/>
+  </g>
 
-  <footer>A student project, not affiliated with or endorsed by 42 or the 42 Network.<br>
-  Only public GitHub information will be shown, and you'll be able to remove yourself at any time.</footer>
+  <!-- start: you -->
+  <circle class="node" style="--x0:40" cx="40" cy="30" r="8" fill="#290219" stroke="#2DE2E6" stroke-width="3.5"/>
+
+  <!-- end: your peer -->
+  <circle class="pulse" style="--x0:960" cx="960" cy="60" r="8" fill="none" stroke="#41E58C" stroke-width="2"/>
+  <circle class="node" style="--x0:960" cx="960" cy="60" r="8" fill="#290219" stroke="#41E58C" stroke-width="3.5"/>
+</svg>
+
+<svg class="graph graph-compact" viewBox="0 19 449 82" role="img" aria-label="A git graph: your branch starts on the left, crosses another branch, and merges into a peer's branch, where the graph ends.">
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path class="lane" style="--x0:0;--x1:440"   stroke="#41E58C" pathLength="1" d="M0 60 H440"/>
+    <path class="lane" style="--x0:40;--x1:360"  stroke="#2DE2E6" pathLength="1" d="M40 30 H320 C340 30 340 60 360 60"/>
+    <path class="lane" style="--x0:120;--x1:280" stroke="#FFB627" pathLength="1" d="M120 30 C140 30 140 90 160 90 H240 C260 90 260 30 280 30"/>
+  </g>
+  <g stroke="#290219" stroke-width="3">
+    <circle class="node" style="--x0:80"  cx="80"  cy="60" r="6.5" fill="#41E58C"/>
+    <circle class="node" style="--x0:120" cx="120" cy="30" r="6.5" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:200" cx="200" cy="90" r="6.5" fill="#FFB627"/>
+    <circle class="node" style="--x0:280" cx="280" cy="30" r="6.5" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:320" cx="320" cy="30" r="6.5" fill="#2DE2E6"/>
+    <circle class="node" style="--x0:360" cx="360" cy="60" r="6.5" fill="#41E58C"/>
+    <circle class="node" style="--x0:400" cx="400" cy="60" r="6.5" fill="#41E58C"/>
+  </g>
+  <circle class="node" style="--x0:40" cx="40" cy="30" r="8" fill="#290219" stroke="#2DE2E6" stroke-width="3"/>
+  <circle class="pulse" style="--x0:440" cx="440" cy="60" r="8" fill="none" stroke="#41E58C" stroke-width="2"/>
+  <circle class="node" style="--x0:440" cx="440" cy="60" r="8" fill="#290219" stroke="#41E58C" stroke-width="3"/>
+</svg>
+
+  </div>
+  <p class="lede">Find your 42 peers on GitHub, by campus, country, project and language.</p>
+  <p class="status">In development. Coming soon.</p>
+  <p class="tags">#42 #42school #42born2code #42cursus #42projects #ecole42 #libft #minishell #python #c #cpp #github</p>
+  <footer>
+    <p class="credit">Made by Ana Chiossi, <a href="https://github.com/anachiossi">@anachiossi</a></p>
+    <p>A student project, not affiliated with or endorsed by 42 or the 42 Network. Only public GitHub information will be shown, and you'll be able to remove yourself at any time.</p>
+  </footer>
 </main>
 </body>
 </html>
